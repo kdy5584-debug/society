@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>세계 여러 나라 인구 백과사전</title>
+  <meta name="description" content="초등학교 6학년 사회 「지구촌 사람들」 나라별 인구 특징 조사를 위한 광고 없는 한국어 백과사전">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/innks/NanumSquareRound@master/nanumsquareround.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-mode="standard">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" id="brand-link">
+        <span class="brand-globe" aria-hidden="true">🌏</span>
+        <span class="brand-text">세계 여러 나라 인구 백과사전</span>
+      </a>
+
+      <div class="topbar-controls">
+        <div class="seg" role="group" aria-label="읽기 방식">
+          <button type="button" class="seg-btn" data-mode-btn="standard" aria-pressed="true">기본 보기</button>
+          <button type="button" class="seg-btn seg-easy" data-mode-btn="easy" aria-pressed="false">기초 도우미</button>
+        </div>
+        <div class="seg seg-size" role="group" aria-label="글자 크기">
+          <button type="button" class="seg-btn" data-scale-btn="1" aria-label="글자 보통" aria-pressed="true">가</button>
+          <button type="button" class="seg-btn" data-scale-btn="1.12" aria-label="글자 크게" aria-pressed="false">가<sup>+</sup></button>
+          <button type="button" class="seg-btn" data-scale-btn="1.24" aria-label="글자 더 크게" aria-pressed="false">가<sup>++</sup></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 나라 고르기 화면 -->
+  <main id="browse-view" class="view">
+    <section class="browse-hero">
+      <h1 class="browse-title">조사하고 싶은 나라를 골라 보세요</h1>
+      <p class="browse-sub">나라 이름, 초성(예: ㅂㄹㅈ), 영어 이름, 수도로 찾을 수 있어요.</p>
+
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search-input" type="search" autocomplete="off" placeholder="나라 이름을 써 보세요 (예: 브라질, ㅂㄹㅈ)" aria-label="나라 검색">
+        <button type="button" id="search-clear" class="search-clear" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="나라 거르기">
+      <div class="chip-row" id="continent-row" role="group" aria-label="대륙"></div>
+      <div class="filter-line">
+        <div class="chip-row chip-row-small" id="consonant-row" role="group" aria-label="첫 글자"></div>
+        <label class="sort-box">
+          <span>정렬</span>
+          <select id="sort-select">
+            <option value="name">가나다순</option>
+            <option value="pop">인구 많은 순</option>
+            <option value="area">면적 넓은 순</option>
+          </select>
+        </label>
+      </div>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+    </section>
+
+    <section class="country-grid" id="country-grid" aria-label="나라 목록"></section>
+  </main>
+
+  <!-- 나라 자세히 보기 화면 -->
+  <main id="detail-view" class="view" hidden>
+    <div class="detail-nav">
+      <button type="button" class="back-btn" id="back-btn">← 전체 나라 목록</button>
+      <div class="quick-search">
+        <input id="quick-input" type="search" autocomplete="off" placeholder="다른 나라 바로 찾기" aria-label="다른 나라 찾기">
+        <ul id="quick-list" class="quick-list" hidden></ul>
+      </div>
+    </div>
+    <article id="detail" class="detail"></article>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      자료 출처: World Bank Open Data(유엔 인구국 세계 인구 전망 포함) · Our World in Data · Wikipedia(CC BY-SA 4.0) 내용을 바탕으로 정리 · 국기 이미지 FlagCDN
+    </p>
+    <p class="footer-sub">통계는 나라마다 발표 연도가 달라 각 숫자 옆에 기준 연도를 함께 적었어요. 광고·로그인 없이 수업용으로 만들었습니다.</p>
+  </footer>
+
+  <script src="data/countries.js"></script>
+  <script src="js/korean-search.js"></script>
+  <script src="js/formatters.js"></script>
+  <script src="js/pyramid.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
